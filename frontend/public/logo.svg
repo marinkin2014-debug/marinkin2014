@@ -1,0 +1,15 @@
+<!-- frontend/public/logo.svg -->
+<svg width="150" height="50" xmlns="http://www.w3.org/2000/svg">
+  <!-- Фон -->
+  <rect width="150" height="50" fill="#0066cc" rx="5"/>
+  
+  <!-- Текст -->
+  <text x="75" y="32" 
+        font-family="Arial, sans-serif" 
+        font-size="24" 
+        font-weight="bold" 
+        fill="white" 
+        text-anchor="middle">
+    LOGO
+  </text>
+</svg>

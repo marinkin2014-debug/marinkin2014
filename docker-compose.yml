@@ -1,0 +1,26 @@
+# docker-compose.yml
+# Этот файл описывает, какие контейнеры Docker нужно запустить
+# Контейнер - это изолированная среда, как виртуальная машина
+
+version: '3.8'  # Версия формата файла
+
+services:  # Список сервисов (программ), которые будут запущены
+  
+  postgres:  # Имя сервиса - наша база данных PostgreSQL
+    image: postgres:15-alpine  # Какой образ Docker использовать (готовая PostgreSQL)
+    container_name: project-db  # Имя контейнера для удобства
+    
+    environment:  # Переменные окружения - настройки для PostgreSQL
+      POSTGRES_DB: myproject        # Имя базы данных, которая будет создана
+      POSTGRES_USER: admin          # Имя пользователя для входа в БД
+      POSTGRES_PASSWORD: password123  # Пароль (В РЕАЛЬНОМ ПРОЕКТЕ ИСПОЛЬЗУЙТЕ СЛОЖНЫЙ!)
+    
+    ports:  # Пробрасываем порты: внешний:внутренний
+      - "5432:5432"  # PostgreSQL будет доступна на порту 5432
+    
+    volumes:  # Подключаем хранилище данных
+      - postgres_data:/var/lib/postgresql/data  # Данные БД сохраняются здесь
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql  # SQL-скрипт инициализации
+
+volumes:  # Описываем именованные тома для хранения данных
+  postgres_data:  # Том для PostgreSQL (данные не удалятся при перезапуске)
